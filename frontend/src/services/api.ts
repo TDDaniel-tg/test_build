@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { WorkType, WorkLog, CreateWorkLogDto, UpdateWorkLogDto } from '@/types';
+import { WorkType, WorkLog, CreateWorkLogDto, UpdateWorkLogDto } from '../types';
 
 const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001',

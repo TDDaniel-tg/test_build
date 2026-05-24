@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { WorkType, WorkLog, CreateWorkLogDto } from '@/types';
+import { WorkType, WorkLog, CreateWorkLogDto } from '../types';
 
 interface WorkLogFormProps {
   workTypes: WorkType[];

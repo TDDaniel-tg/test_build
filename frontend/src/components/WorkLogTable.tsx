@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { WorkLog } from '@/types';
+import { WorkLog } from '../types';
 
 interface WorkLogTableProps {
   workLogs: WorkLog[];
