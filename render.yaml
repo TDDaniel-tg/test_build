@@ -1,0 +1,43 @@
+databases:
+  - name: work-journal-db
+    plan: free
+    databaseName: work_journal
+    user: work_journal_user
+
+services:
+  # ── Backend (NestJS API) ──────────────────────────────────
+  - type: web
+    name: work-journal-api
+    plan: free
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && node dist/seed-runner.js && node dist/main.js
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: work-journal-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+    healthCheckPath: /work-types
+
+  # ── Frontend (Next.js) ────────────────────────────────────
+  - type: web
+    name: work-journal-frontend
+    plan: free
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm ci && npm run build && cp -r .next/static .next/standalone/.next/static && cp -r public .next/standalone/public
+    startCommand: node .next/standalone/server.js
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: HOSTNAME
+        value: 0.0.0.0

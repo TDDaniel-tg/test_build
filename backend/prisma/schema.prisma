@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model WorkType {
+  id       Int       @id @default(autoincrement())
+  name     String    @db.VarChar(255)
+  workLogs WorkLog[]
+
+  @@map("work_types")
+}
+
+model WorkLog {
+  id           Int      @id @default(autoincrement())
+  date         DateTime @db.Date
+  workTypeId   Int      @map("work_type_id")
+  volume       Float
+  unit         String   @db.VarChar(50)
+  executorName String   @map("executor_name") @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  workType WorkType @relation(fields: [workTypeId], references: [id])
+
+  @@map("work_logs")
+}
